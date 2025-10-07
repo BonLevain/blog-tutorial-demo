@@ -1,0 +1,67 @@
+---
+// This page demonstrates server-side rendering
+// The data here is generated on each request
+
+const serverTime = new Date().toISOString();
+const requestUrl = Astro.url.href;
+const userAgent = Astro.request.headers.get('user-agent') || 'Unknown';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSR Demo - Server Side Rendered Page</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .info-box {
+            background: #f0f0f0;
+            border-left: 4px solid #0066cc;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .info-box h3 {
+            margin-top: 0;
+        }
+        code {
+            background: #e0e0e0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .note {
+            background: #fffbcc;
+            border-left: 4px solid #ffcc00;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Server-Side Rendered Page</h1>
+
+    <p>This page is rendered on the server for each request, not pre-built at build time.</p>
+
+    <div class="info-box">
+        <h3>Server Information</h3>
+        <p><strong>Server Time:</strong> <code>{serverTime}</code></p>
+        <p><strong>Request URL:</strong> <code>{requestUrl}</code></p>
+        <p><strong>User Agent:</strong> <code>{userAgent}</code></p>
+    </div>
+
+    <div class="note">
+        <p><strong>Note:</strong> Each time you refresh this page, the server time will update because this page is rendered on-demand on the server, not statically generated.</p>
+    </div>
+
+    <p>
+        <a href="/">← Back to Home</a>
+    </p>
+</body>
+</html>
